@@ -95,6 +95,7 @@ def test_args_invalid_utf8():
     )
     assert request.args.getlist("ref") == ["%FF", "%FF"]
     assert request.args["name"] == "é"
+    assert request.full_path == "/?ref=%FF&ref=%FF&name=%C3%A9"
 
 
 def test_request_repr():

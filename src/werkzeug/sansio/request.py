@@ -216,7 +216,8 @@ class Request:
     @cached_property
     def full_path(self) -> str:
         """Requested path, including the query string."""
-        return f"{self.path}?{self.query_string.decode()}"
+        query = self.query_string.decode(errors="werkzeug.url_quote")
+        return f"{self.path}?{query}"
 
     @cached_property
     def is_secure(self) -> bool:

@@ -154,7 +154,8 @@ class ProxyMiddleware:
                 remote_url = quote(remote_path, safe="!$&'()*+,/:;=@%")
 
                 if request.query_string:
-                    remote_url = f"{remote_url}?{request.query_string.decode()}"
+                    query = request.query_string.decode(errors="werkzeug.url_quote")
+                    remote_url = f"{remote_url}?{query}"
 
                 con.putrequest(request.method, remote_url, skip_host=True)
 

@@ -435,7 +435,7 @@ class Map:
             default_method=request.method,
             script_name=request.root_path,
             path_info=request.path,
-            query_args=request.query_string.decode(),
+            query_args=request.query_string.decode(errors="werkzeug.url_quote"),
         )
 
     def update(self) -> None:
